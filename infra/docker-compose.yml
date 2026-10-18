@@ -108,6 +108,20 @@ services:
     networks:
       - web-network
 
+  # server.junbyeol.me 블로그 API
+  blog-api:
+    image: ghcr.io/junbyeol/junbyeol-me-server:latest
+    container_name: blog-api
+    restart: always
+    environment:
+      PORT: 3000
+      DATABASE_PATH: /data/blog.sqlite
+      ADMIN_TOKEN: "${BLOG_ADMIN_TOKEN:?set BLOG_ADMIN_TOKEN in .env}"
+    volumes:
+      - blog_data:/data
+    networks:
+      - web-network
+
 networks:
   web-network:
     name: web-network
@@ -118,3 +132,4 @@ volumes:
   caddy_config:
   grafana_data:
   prometheus_data:
+  blog_data:

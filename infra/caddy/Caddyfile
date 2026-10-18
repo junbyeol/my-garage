@@ -43,5 +43,5 @@ linkedin.junbyeol.me {
 }
 
 server.junbyeol.me {
-	respond "이곳은 백엔드 API 서버가 들어올 자리입니다." 200
+	reverse_proxy blog-api:3000
 }
